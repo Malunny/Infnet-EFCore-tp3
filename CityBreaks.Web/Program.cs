@@ -1,15 +1,20 @@
 using Infnet_efcore_tp3.Data;
+using Infnet_efcore_tp3.Services;
+using Infnet_efcore_tp3.Services.Contracts;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+
 var sqliteConnection = builder.Configuration["ConnectionString"];
 builder.Services.AddDbContext<CityBreaksContext>(options =>
 {
     options.UseSqlite(sqliteConnection);
 });
+
+builder.Services.AddScoped<ICityService, CityService>();
 
 var app = builder.Build();
 

@@ -7,4 +7,13 @@
 <div class="text-center">
     <h1 class="display-4">Welcome</h1>
     <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    
+    <ul class="list-group">
+        @foreach (var city in Model.Cities)
+        {
+            <li class="list-group-item">
+                @city.Id | @city.Name
+            </li>
+        }
+    </ul>
 </div>
