@@ -1,19 +1,28 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "CityBreaks";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-    
-    <ul class="list-group">
-        @foreach (var city in Model.Cities)
-        {
-            <li class="list-group-item">
-                @city.Id | @city.Name
-            </li>
-        }
-    </ul>
+<div class="container mt-4">
+    <h2 class="mb-3">Cities</h2>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>City Name</th>
+                <th>Country</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var city in Model.Cities)
+            {
+                <tr>
+                    <td>@city.Id</td>
+                    <td>@city.Name</td>
+                    <td>@city.Country?.CountryName (@city.Country?.CountryCode)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
 </div>
