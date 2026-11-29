@@ -6,5 +6,6 @@ public class Property
     public string Name { get; set; }
     public decimal PricePerNight { get; set; }
     public int CityId { get; set; }
+    public DateTime? DeletedAt { get; set; }
     public City City { get; set; }
 }

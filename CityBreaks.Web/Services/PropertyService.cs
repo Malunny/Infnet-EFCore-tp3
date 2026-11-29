@@ -16,4 +16,15 @@ public class PropertyService(CityBreaksContext context) : IPropertyService
     {
         return await context.Properties.FindAsync(id);
     }
+    
+    public async Task DeleteAsync(int id)
+    {
+        var property = await context.Properties.FindAsync(id);
+        
+        if (property != null)
+        {
+            property.DeletedAt = DateTime.Now;
+            await context.SaveChangesAsync(); 
+        }
+    }
 }

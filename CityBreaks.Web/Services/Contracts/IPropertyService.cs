@@ -6,4 +6,5 @@ public interface IPropertyService
 {
     Task Create(Property property);
     Task<Property> GetById(int id);
+    Task DeleteAsync(int id);
 }
