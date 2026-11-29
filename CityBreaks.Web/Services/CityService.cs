@@ -14,4 +14,12 @@ public class CityService(CityBreaksContext context) : ICityService
             .Include(c => c.Properties)
             .ToListAsync();
     }
+
+    public async Task<City> GetByNameAsync(string name)
+    {
+        return await context.Cities
+            .Include(c => c.Country)
+            .Include(c => c.Properties)
+            .FirstAsync(c => EF.Functions.Collate(c.Name, "NOCASE") == name);
+    }
 }

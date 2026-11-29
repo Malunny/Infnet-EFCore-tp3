@@ -1,0 +1,17 @@
+@page "/city/{name}"
+@model Infnet_efcore_tp3.Pages.CityDetails
+
+@{
+    ViewData["Title"] = "City Details";
+}
+
+<div class="card">
+    <div class="text-center">
+        <h3>@Model.City.Id</h3>
+        <p>
+            @Model.City.Name
+            <br/>
+            País: @Model.City.Country.CountryName
+        </p>
+    </div>
+</div>
