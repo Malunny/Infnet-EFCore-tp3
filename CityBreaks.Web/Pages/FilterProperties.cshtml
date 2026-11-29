@@ -51,23 +51,34 @@
     <h3>Results</h3>
     @if (Model.Properties.Any())
     {
-        <table class="table table-striped table-hover">
+        <table class="table table-striped table-hover align-middle">
             <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>City</th>
-                    <th>Price per Night</th>
-                </tr>
+            <tr>
+                <th>Name</th>
+                <th>City</th>
+                <th>Price per Night</th>
+                <th class="text-end">Actions</th>
+            </tr>
             </thead>
             <tbody>
-                @foreach (var property in Model.Properties)
-                {
-                    <tr>
-                        <td>@property.Name</td>
-                        <td>@property.City?.Name</td>
-                        <td>@property.PricePerNight.ToString("C")</td>
-                    </tr>
-                }
+            @foreach (var property in Model.Properties)
+            {
+                <tr>
+                    <td>@property.Name</td>
+                    <td>@property.City?.Name</td>
+                    <td>@property.PricePerNight.ToString("C")</td>
+                    <td class="text-end">
+                        <form method="post" asp-page-handler="Delete" asp-route-id="@property.Id"
+                              asp-route-MinPrice="@Model.MinPrice"
+                              asp-route-MaxPrice="@Model.MaxPrice"
+                              asp-route-CityName="@Model.CityName"
+                              asp-route-PropertyName="@Model.PropertyName"
+                              class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
             </tbody>
         </table>
     }

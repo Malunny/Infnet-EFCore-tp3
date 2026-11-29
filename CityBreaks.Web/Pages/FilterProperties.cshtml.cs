@@ -25,4 +25,11 @@ public class FilterPropertiesModel(IPropertyService propertyService) : PageModel
     {
         Properties = await propertyService.GetFilteredAsync(MinPrice, MaxPrice, CityName, PropertyName);
     }
+    
+    public async Task<IActionResult> OnPostDeleteAsync(int id)
+    {
+        await propertyService.DeleteAsync(id);
+
+        return Page();
+    }
 }
