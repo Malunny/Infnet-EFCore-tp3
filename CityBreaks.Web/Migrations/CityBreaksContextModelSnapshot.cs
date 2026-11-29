@@ -55,6 +55,29 @@ namespace Infnet_efcore_tp3.Migrations
                     b.ToTable("Countries");
                 });
 
+            modelBuilder.Entity("Infnet_efcore_tp3.Models.Property", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CityId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("PricePerNight")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CityId");
+
+                    b.ToTable("Properties");
+                });
+
             modelBuilder.Entity("Infnet_efcore_tp3.Models.City", b =>
                 {
                     b.HasOne("Infnet_efcore_tp3.Models.Country", "Country")
@@ -64,6 +87,22 @@ namespace Infnet_efcore_tp3.Migrations
                         .IsRequired();
 
                     b.Navigation("Country");
+                });
+
+            modelBuilder.Entity("Infnet_efcore_tp3.Models.Property", b =>
+                {
+                    b.HasOne("Infnet_efcore_tp3.Models.City", "City")
+                        .WithMany("Properties")
+                        .HasForeignKey("CityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("City");
+                });
+
+            modelBuilder.Entity("Infnet_efcore_tp3.Models.City", b =>
+                {
+                    b.Navigation("Properties");
                 });
 
             modelBuilder.Entity("Infnet_efcore_tp3.Models.Country", b =>
