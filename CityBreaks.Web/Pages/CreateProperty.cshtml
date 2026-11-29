@@ -5,27 +5,36 @@
     ViewData["Title"] = "Create Property";
 }
 
-<div class="card">
-    <form method="post">
-        <label class="form-label" 
-            for="Name">Name</label>
-        <input id="Name"
-               class="input-group"
-               asp-for="Property.Name"/>
+<div class="card p-2 mt-4" style="max-width: 600px;">
+    <h2>Create Property</h2>
+    <hr />
 
-        <label for="PricePerNight" 
-               class="form-label">Price per night</label>
-        <input id="PricePerNight" asp-for="Property.PricePerNight"/>
+    <form method="post">
+        <div class="mb-3">
+            <label asp-for="Property.Name" class="form-label">Name</label>
+            <input asp-for="Property.Name" class="form-control" />
+            <span asp-validation-for="Property.Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Property.PricePerNight" class="form-label">Price per night</label>
+            <input asp-for="Property.PricePerNight" class="form-control" />
+            <span asp-validation-for="Property.PricePerNight" class="text-danger"></span>
+        </div>
         
-        <label class="form-label" 
-            for="CityId">City</label>
-        <select id="CityId" class="form-select" asp-for="Property.CityId">
-            @foreach (var cityId in Model.CityIds.Keys)
-            {
-                <option value="@cityId">@Model.CityIds[cityId]</option>
-            }
-        </select>
+        <div class="mb-3">
+            <label asp-for="Property.CityId" class="form-label">City</label>
+            <select asp-for="Property.CityId" class="form-select">
+                <option value="">Select a city</option>
+                @foreach (var city in Model.CityIds)
+                {
+                    <option value="@city.Key">@city.Value</option>
+                }
+            </select>
+            <span asp-validation-for="Property.CityId" class="text-danger"></span>
+        </div>
         
         <button type="submit" class="btn btn-primary">Create</button>
+        <a asp-page="/Index" class="btn btn-secondary">Cancel</a>
     </form>
 </div>
