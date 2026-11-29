@@ -1,0 +1,80 @@
+@page "/properties/filter"
+@model Infnet_efcore_tp3.Pages.FilterPropertiesModel
+
+@{
+    ViewData["Title"] = "Search Properties";
+}
+
+<div class="container mt-4">
+    <h2>Filter Properties</h2>
+
+    <form method="get" class="row g-3 mb-4 p-3 border rounded bg-light">
+        <div class="col-md-3">
+            <label asp-for="PropertyName" class="form-label">Partial Name</label>
+            <input asp-for="PropertyName" class="form-control" />
+        </div>
+        
+        <div class="col-md-3">
+            <label asp-for="CityName" class="form-label">City Name</label>
+            <input asp-for="CityName" class="form-control" />
+        </div>
+        
+        <div class="col-md-2">
+            <label asp-for="MinPrice" class="form-label">Min Price</label>
+            <input asp-for="MinPrice" class="form-control" type="number" step="0.01" />
+        </div>
+        
+        <div class="col-md-2">
+            <label asp-for="MaxPrice" class="form-label">Max Price</label>
+            <input asp-for="MaxPrice" class="form-control" type="number" step="0.01" />
+        </div>
+        
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">Search</button>
+        </div>
+    </form>
+
+    <div class="mb-3 text-muted">
+        <small>
+            <strong>Active filters:</strong> 
+            @(Model.PropertyName != null ? $"Name: \"{Model.PropertyName}\" | " : "")
+            @(Model.CityName != null ? $"City: \"{Model.CityName}\" | " : "")
+            @(Model.MinPrice.HasValue ? $"Min: {Model.MinPrice:C} | " : "")
+            @(Model.MaxPrice.HasValue ? $"Max: {Model.MaxPrice:C}" : "")
+            @if (Model.PropertyName == null && Model.CityName == null && !Model.MinPrice.HasValue && !Model.MaxPrice.HasValue)
+            {
+                <span>No filters applied (showing all active properties).</span>
+            }
+        </small>
+    </div>
+
+    <h3>Results</h3>
+    @if (Model.Properties.Any())
+    {
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>City</th>
+                    <th>Price per Night</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var property in Model.Properties)
+                {
+                    <tr>
+                        <td>@property.Name</td>
+                        <td>@property.City?.Name</td>
+                        <td>@property.PricePerNight.ToString("C")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-warning" role="alert">
+            No properties found.
+        </div>
+    }
+</div>  
