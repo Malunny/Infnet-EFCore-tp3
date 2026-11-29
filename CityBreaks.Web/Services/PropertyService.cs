@@ -11,4 +11,9 @@ public class PropertyService(CityBreaksContext context) : IPropertyService
         await context.Properties.AddAsync(property);
         await context.SaveChangesAsync();
     }
+
+    public async Task<Property> GetById(int id)
+    {
+        return await context.Properties.FindAsync(id);
+    }
 }
